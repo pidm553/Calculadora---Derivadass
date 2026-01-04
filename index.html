@@ -164,6 +164,15 @@ button:hover{
   border-radius:6px;
   font-weight:bold;
 }
+
+/* CREDITOS */
+.creditos{
+  margin-top:30px;
+  text-align:center;
+  font-size:13px;
+  color:#636e72;
+  font-style:italic;
+}
 </style>
 </head>
 
@@ -174,16 +183,15 @@ button:hover{
   <div class="bienvenida-caja">
     <h1>Bienvenido</h1>
     <p>
-      Esta es una calculadora interactiva de derivadas.<br>
-      Aquí podrás ver fórmulas, pasos y resultados de forma clara.
+      Calculadora interactiva de derivadas<br>
+      con pasos y fórmulas básicas.
     </p>
     <button onclick="entrar()">Entrar a la calculadora</button>
   </div>
 </div>
 
-<!-- CONTENIDO ORIGINAL -->
+<!-- CONTENIDO -->
 <div id="contenido">
-
 <div class="contenedor">
 
 <h1 class="titulo-wow">Calculadora de derivadas</h1>
@@ -226,6 +234,13 @@ button:hover{
 
 <div id="resultado"></div>
 
+<!-- CREDITOS -->
+<p class="creditos">
+  Elaborado por<br>
+  Mariana Picazo<br>
+  Zárate Salazar Andrea Guadalupe
+</p>
+
 </div>
 </div>
 
@@ -251,14 +266,14 @@ function derivar(){
 
   if(/^[-]?\d+$/.test(f)){
     document.getElementById("f1").classList.add("activa");
-    pasos=["Función constante","La derivada de una constante es 0","No se aplica regla adicional","Resultado final"];
+    pasos=["Función constante","La derivada es 0","No se aplica regla","Resultado final"];
     r="0";
   }
   else if(/^[+-]?\d*x$/.test(f)){
     document.getElementById("f2").classList.add("activa");
     let a=f.replace("x","");
     a=(a==""||a=="+")?1:(a=="-"?-1:Number(a));
-    pasos=["Función lineal","La derivada es el coeficiente","Coeficiente a = "+a,"Resultado final"];
+    pasos=["Función lineal","La derivada es el coeficiente","a = "+a,"Resultado final"];
     r=a;
   }
   else if(/^[+-]?\d*x\^\d+$/.test(f)){
@@ -266,7 +281,7 @@ function derivar(){
     let m=f.match(/([+-]?\d*)x\^(\d+)/);
     let a=(m[1]==""||m[1]=="+")?1:(m[1]=="-"?-1:Number(m[1]));
     let n=Number(m[2]);
-    pasos=["Función potencia","Se baja el exponente","Se resta uno al exponente","Resultado final"];
+    pasos=["Función potencia","Bajar exponente","Restar 1","Resultado final"];
     r=(a*n)+"x^"+(n-1);
   }
   else if(f==="sen(x)"){
@@ -306,4 +321,4 @@ function ocultar(){
 </script>
 
 </body>
-              </html>
+  </html>
